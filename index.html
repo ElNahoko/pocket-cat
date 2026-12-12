@@ -19,13 +19,15 @@
  > ^ <
 </pre>
 <p id="say">click me 🐾</p>
+<small id="pets">0 pets</small>
 </main>
 <script>
+let pets = 0;
 const nice = ["you're doing great","meow. proud of you","drink some water 💧","your code is purrfect","one bug at a time","you deserve a nap","ship it! 🚀"];
 const face = document.getElementById('face'), say = document.getElementById('say');
 const open = face.textContent, shut = open.replace('o.o','-.-');
 setInterval(() => { face.textContent = shut; setTimeout(() => face.textContent = open, 180); }, 3000);
-document.getElementById('cat').onclick = () => say.textContent = nice[Math.floor(Math.random()*nice.length)];
+document.getElementById('cat').onclick = () => { say.textContent = nice[Math.floor(Math.random()*nice.length)]; document.getElementById("pets").textContent = ++pets + (pets === 1 ? " pet" : " pets"); };
 </script>
 </body>
 </html>
