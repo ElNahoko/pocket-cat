@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pocket-cat</title>
+<style>
+  body{margin:0;height:100vh;display:grid;place-items:center;background:#fdf6ec;font-family:system-ui,sans-serif;color:#5a4636}
+  main{text-align:center;cursor:pointer;user-select:none}
+  pre{font-size:28px;line-height:1.1;margin:0}
+  #say{margin-top:24px;font-size:20px;min-height:1.5em}
+</style>
+</head>
+<body>
+<main id="cat" title="pet me">
+<pre id="face">
+ /\_/\
+( o.o )
+ > ^ <
+</pre>
+<p id="say">click me 🐾</p>
+</main>
+<script>
+const nice = ["you're doing great","meow. proud of you","drink some water 💧","your code is purrfect","one bug at a time","you deserve a nap","ship it! 🚀"];
+const face = document.getElementById('face'), say = document.getElementById('say');
+const open = face.textContent, shut = open.replace('o.o','-.-');
+setInterval(() => { face.textContent = shut; setTimeout(() => face.textContent = open, 180); }, 3000);
+document.getElementById('cat').onclick = () => say.textContent = nice[Math.floor(Math.random()*nice.length)];
+</script>
+</body>
+</html>
